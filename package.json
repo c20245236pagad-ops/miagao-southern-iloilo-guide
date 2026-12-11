@@ -1,17 +1,25 @@
 {
-  "name": "miagao---southern-iloilo",
+  "name": "miagao-southern-iloilo",
+  "description": "A heritage and tourism guide for Miagao and Southern Iloilo",
   "type": "module",
   "version": "0.0.1",
   "engines": {
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "node ./node_modules/astro/bin/astro.mjs dev",
+    "build": "node ./node_modules/astro/bin/astro.mjs build",
+    "preview": "node ./node_modules/astro/bin/astro.mjs preview",
+    "astro": "node ./node_modules/astro/bin/astro.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "gsap": "^3.15.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }
