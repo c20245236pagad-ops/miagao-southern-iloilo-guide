@@ -1,16 +1,228 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { landmarks } from "../data/landmarks";
+import { festivals } from "../data/festivals";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Miagao & Southern Iloilo | Heritage & Travel Guide"
+	description="Explore the heritage church, cultural traditions, coastal landscapes, and festivals of Miagao and Southern Iloilo."
+	page="home"
+>
+	<Header />
+	<main>
+		<Section tone="soft" id="hero">
+			<div class="hero home-hero">
+				<div class="hero__content">
+					<PageHeader
+						eyebrow="Western Visayas · Philippines"
+						title="Miagao & Southern Iloilo"
+						description="Baroque heritage, vibrant festivals, and coastal traditions await."
+					/>
+					<div class="hero__actions">
+						<a class="button button--primary" href="/visit">Plan your visit</a>
+						<a class="button button--light" href="/landmarks">Explore landmarks</a>
+					</div>
+				</div>
+			</div>
+		</Section>
+
+		<Section id="overview" eyebrow="A place of stories" title="Discover Miagao">
+			<div class="overview-grid reveal">
+				<p>
+					On Panay Island in Western Visayas, Miagao and its neighboring towns bring together
+					centuries of history, living craft traditions, and the warmth of coastal communities.
+				</p>
+				<p>
+					Begin with the UNESCO-listed Church of Santo Tomas de Villanueva, learn about Hablon
+					weaving, then explore local food, town celebrations, and Iloilo's diverse landscapes.
+				</p>
+			</div>
+		</Section>
+
+		<Section
+			id="highlights"
+			eyebrow="Start exploring"
+			title="Featured highlights"
+			description="A first look at the places and celebrations that make Iloilo memorable."
+			tone="soft"
+		>
+			<div class="highlight-grid">
+				{landmarks.slice(0, 2).map((landmark) => (
+					<LandmarkCard {...landmark} href="/landmarks" />
+				))}
+				<FestivalCard {...festivals[0]} />
+			</div>
+			<nav class="explore-links" aria-label="Explore more of Iloilo">
+				<a href="/landmarks">See all landmarks <span aria-hidden="true">→</span></a>
+				<a href="/festivals">Browse festivals <span aria-hidden="true">→</span></a>
+			</nav>
+		</Section>
+
+		<Section id="visit-cta" eyebrow="Your journey starts here" title="Make time for Miagao">
+			<div class="visit-cta reveal">
+				<p>
+					Find travel basics, seasonal tips, and a visitor inquiry form before you set out.
+				</p>
+				<a class="button button--primary" href="/visit">Open the visitor guide</a>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	:global(#hero.section) {
+		display: flex;
+		min-height: min(660px, calc(100svh - 78px));
+		align-items: center;
+		background-color: #26333a;
+		background-image:
+			linear-gradient(90deg, rgba(12, 21, 26, 0.82) 0%, rgba(12, 21, 26, 0.55) 54%, rgba(12, 21, 26, 0.18) 100%),
+			url("/images/miagao-church-home.jpg");
+		background-position: center, center 44%;
+		background-size: cover;
+	}
+
+	:global(#hero .section__inner) {
+		width: 100%;
+	}
+
+	.hero {
+		max-width: 760px;
+		padding: 48px 0;
+	}
+
+	:global(#hero .page-header__eyebrow) {
+		color: #f0d47a;
+	}
+
+	:global(#hero h1) {
+		color: #fff;
+		text-wrap: balance;
+	}
+
+	:global(#hero .page-header__description) {
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	.hero__actions,
+	.explore-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 30px;
+	}
+
+	.button {
+		display: inline-flex;
+		min-height: 48px;
+		align-items: center;
+		justify-content: center;
+		padding: 0 20px;
+		border: 1px solid transparent;
+		border-radius: 999px;
+		font-size: 14px;
+		font-weight: 800;
+		text-decoration: none;
+		transition: transform 160ms ease, background 160ms ease;
+	}
+
+	.button:hover {
+		transform: translateY(-2px);
+	}
+
+	.button--primary {
+		background: var(--color-brand);
+		color: #fff;
+	}
+
+	.button--primary:hover {
+		background: var(--color-brand-strong);
+	}
+
+	.button--light {
+		border-color: rgba(255, 255, 255, 0.65);
+		background: rgba(255, 255, 255, 0.1);
+		color: #fff;
+	}
+
+	.button--light:hover {
+		background: rgba(255, 255, 255, 0.2);
+	}
+
+	.overview-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px;
+		max-width: 900px;
+	}
+
+	.overview-grid p,
+	.visit-cta p {
+		margin: 0;
+		color: var(--color-text);
+		font-size: 18px;
+		line-height: 1.75;
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-items: stretch;
+		gap: 20px;
+	}
+
+	.explore-links {
+		margin-top: 26px;
+	}
+
+	.explore-links a {
+		color: var(--color-brand);
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	.explore-links a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.visit-cta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 28px;
+	}
+
+	.visit-cta p {
+		max-width: 620px;
+	}
+
+	@media (max-width: 800px) {
+		:global(#hero.section) {
+			min-height: 590px;
+			background-position: center, 55% center;
+		}
+
+		.hero {
+			padding: 32px 0;
+		}
+
+		.overview-grid,
+		.highlight-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.visit-cta {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+</style>

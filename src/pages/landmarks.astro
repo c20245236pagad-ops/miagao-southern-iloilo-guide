@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import { landmarks } from "../data/landmarks";
+---
+
+<BaseLayout
+	title="Heritage & Landmarks | Miagao & Southern Iloilo"
+	description="Explore the historic churches, heritage sites, and natural attractions of Miagao and Iloilo."
+	page="landmarks"
+>
+	<Header />
+	<main>
+		<Section tone="soft" id="page-banner">
+			<PageHeader
+				eyebrow="Heritage & nature"
+				title="Places with lasting stories"
+				description="From fortress churches to coastal landscapes, explore the places that shape Iloilo's cultural identity."
+			/>
+		</Section>
+
+		<Section
+			eyebrow="Explore the province"
+			title="Landmarks & heritage sites"
+			description="Check each map link for directions and confirm site access before you travel."
+		>
+			<div class="landmark-grid">
+				{landmarks.map((landmark) => <LandmarkCard {...landmark} />)}
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.landmark-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	@media (max-width: 800px) {
+		.landmark-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 560px) {
+		.landmark-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
