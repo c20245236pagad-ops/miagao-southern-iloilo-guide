@@ -1,0 +1,65 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+	year?: number;
+}
+
+const {
+	title = "Miagao & Southern Iloilo",
+	description = "Discover heritage, culture, and local experiences.",
+	year = new Date().getFullYear(),
+} = Astro.props as Props;
+---
+
+<footer class="site-footer">
+	<div class="site-footer__inner">
+		<div>
+			<strong>{title}</strong>
+			<p>{description}</p>
+		</div>
+		<p class="site-footer__copyright">&copy; {year} {title}</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.site-footer__inner {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 32px 24px;
+	}
+
+	.site-footer strong {
+		color: var(--color-ink);
+	}
+
+	.site-footer p {
+		margin: 6px 0 0;
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.site-footer__copyright {
+		text-align: right;
+	}
+
+	@media (max-width: 640px) {
+		.site-footer__inner {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 24px;
+		}
+
+		.site-footer__copyright {
+			text-align: left;
+		}
+	}
+</style>

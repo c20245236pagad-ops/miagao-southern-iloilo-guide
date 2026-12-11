@@ -1,0 +1,106 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+	lang?: string;
+	page?: string;
+}
+
+const {
+	title = "Miagao & Southern Iloilo",
+	description = "Discover the heritage, landmarks, and festivals of Miagao and Southern Iloilo.",
+	lang = "en",
+	page = "page",
+} = Astro.props as Props;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem("miagao-theme");
+			const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			document.documentElement.classList.toggle(
+				"dark",
+				savedTheme === "dark" || (savedTheme === null && systemPrefersDark),
+			);
+		</script>
+	</head>
+	<body class="bg-canvas text-ink" data-page={page}>
+		<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+		<slot />
+	</body>
+
+	<script>
+		import { initializeAnimations } from "../scripts/animations";
+
+		initializeAnimations();
+
+		const themeToggle = document.querySelector("#theme-toggle");
+		const themeIcon = themeToggle?.querySelector("svg path");
+
+		const updateThemeToggle = () => {
+			if (!(themeToggle instanceof HTMLButtonElement)) return;
+			const isDark = document.documentElement.classList.contains("dark");
+			themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+			themeToggle.setAttribute("aria-pressed", String(isDark));
+			if (themeIcon) {
+				themeIcon.setAttribute(
+					"d",
+					isDark
+						? "M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"
+						: "M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z",
+				);
+			}
+		};
+
+		if (themeToggle instanceof HTMLButtonElement) {
+			updateThemeToggle();
+			themeToggle.addEventListener("click", () => {
+				const isDark = !document.documentElement.classList.contains("dark");
+				document.documentElement.classList.toggle("dark", isDark);
+				localStorage.setItem("miagao-theme", isDark ? "dark" : "light");
+				updateThemeToggle();
+			});
+		}
+	</script>
+</html>
+
+<style is:global>
+	.scroll-progress {
+		position: fixed;
+		z-index: 100;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 3px;
+		transform: scaleX(0);
+		transform-origin: left center;
+		background: linear-gradient(90deg, #d6aa46, #31576a);
+		pointer-events: none;
+	}
+
+	html,
+	body {
+		min-height: 100%;
+	}
+
+	body {
+		background: var(--color-canvas);
+		color: var(--color-ink);
+	}
+
+	img,
+	svg {
+		max-width: 100%;
+	}
+</style>
