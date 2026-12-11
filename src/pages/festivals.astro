@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/festivals";
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | Miagao & Iloilo"
+	description="Find annual festivals, cultural celebrations, and visitor tips for Miagao and Iloilo."
+	page="festivals"
+>
+	<Header />
+	<main>
+		<Section tone="soft" id="page-banner">
+			<PageHeader
+				eyebrow="Festivals & cultural calendar"
+				title="Celebrate Iloilo's living traditions"
+				description="Plan around community celebrations that bring local history, music, dance, and devotion to life."
+			/>
+		</Section>
+
+		<Section
+			eyebrow="Mark your calendar"
+			title="Annual festivals & events"
+			description="Dates can vary by year. Check municipal announcements before booking your trip."
+		>
+			<div class="festival-grid">
+				{festivals.map((festival) => <FestivalCard {...festival} />)}
+			</div>
+		</Section>
+
+		<Section id="festival-tips" eyebrow="Be a thoughtful guest" title="Visitor etiquette & travel tips" tone="soft">
+			<div class="tips-grid reveal">
+				<article>
+					<h3>Respect local customs</h3>
+					<p>Ask before photographing performers or residents, and follow event staff directions.</p>
+				</article>
+				<article>
+					<h3>Plan for crowds</h3>
+					<p>Arrive early, use designated routes, and confirm public transport and road closures.</p>
+				</article>
+				<article>
+					<h3>Care for the place</h3>
+					<p>Use waste bins, bring a refillable water bottle, and leave beaches and heritage sites as you found them.</p>
+				</article>
+				<article>
+					<h3>Dress appropriately</h3>
+					<p>Wear comfortable clothing and sun protection; choose modest attire at churches and religious events.</p>
+				</article>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.festival-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
+	}
+
+	.tips-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.tips-grid article {
+		padding: 24px;
+		border: 1px solid var(--color-border);
+		border-radius: 16px;
+		background: var(--color-surface);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 19px;
+	}
+
+	p {
+		margin: 10px 0 0;
+		color: var(--color-text);
+		line-height: 1.6;
+	}
+
+	@media (max-width: 700px) {
+		.festival-grid,
+		.tips-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

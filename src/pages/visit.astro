@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout
+	title="Visitor Guide | Miagao & Southern Iloilo"
+	description="Practical travel information and visitor inquiry details for Miagao and Southern Iloilo."
+	page="visit"
+>
+	<Header />
+	<main>
+		<Section tone="soft" id="page-banner">
+			<PageHeader
+				eyebrow="Visitor guide"
+				title="Plan your Southern Iloilo journey"
+				description="Prepare for heritage visits, local celebrations, and time with Iloilo's coastal communities."
+			/>
+		</Section>
+
+		<Section eyebrow="Before you go" title="Practical visitor information">
+			<div class="visit-grid reveal">
+				<article>
+					<span class="visit-card__number" aria-hidden="true">01</span>
+					<h3>Getting to Miagao</h3>
+					<p>
+						From Iloilo City, take a southbound bus or van toward Antique via the Iloilo–Antique
+						highway. Ask to get off in Miagao town proper; local tricycles can help with short trips.
+					</p>
+					<p class="visit-card__tip">Allow extra time for traffic and confirm transport schedules on your travel day.</p>
+				</article>
+				<article>
+					<span class="visit-card__number" aria-hidden="true">02</span>
+					<h3>Best months to visit</h3>
+					<p>
+						December to May is generally drier and convenient for sightseeing. February is a lively
+						time to visit for Miagao's Salakayan Festival.
+					</p>
+					<p class="visit-card__tip">Check the local forecast and festival announcements before booking.</p>
+				</article>
+				<article>
+					<span class="visit-card__number" aria-hidden="true">03</span>
+					<h3>Tourism desk hours</h3>
+					<p>
+						The Miagao Municipal Tourism Office is generally available on weekdays during municipal
+						hall hours, around 8:00 a.m.–5:00 p.m.
+					</p>
+					<p class="visit-card__tip">Hours may change on holidays. Contact the municipal hall to confirm before visiting.</p>
+				</article>
+			</div>
+		</Section>
+
+		<Section id="visitor-inquiry" eyebrow="We can help you plan" title="Tourism inquiry & visitor feedback" tone="soft">
+			<div class="inquiry-layout reveal">
+				<div class="inquiry-copy">
+					<h3>Ask a question or share feedback</h3>
+					<p>
+						Use this form layout to prepare a question about local attractions, cultural events, or
+						visitor access. Email delivery is not connected in this static site yet.
+					</p>
+				</div>
+				<ContactForm title="Send a visitor inquiry" submitLabel="Send inquiry" />
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.visit-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.visit-grid article {
+		padding: 26px;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface);
+	}
+
+	.visit-card__number {
+		display: inline-grid;
+		width: 36px;
+		height: 36px;
+		margin-bottom: 22px;
+		place-items: center;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--color-brand) 14%, var(--color-surface));
+		color: var(--color-brand);
+		font-size: 12px;
+		font-weight: 900;
+	}
+
+	h3 {
+		margin: 0;
+		color: var(--color-ink);
+		font-size: 20px;
+	}
+
+	p {
+		margin: 12px 0 0;
+		color: var(--color-text);
+		line-height: 1.65;
+	}
+
+	.visit-card__tip {
+		padding-top: 12px;
+		border-top: 1px solid var(--color-border);
+		font-size: 14px;
+	}
+
+	.inquiry-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		align-items: start;
+		gap: 40px;
+	}
+
+	.inquiry-copy {
+		max-width: 420px;
+		padding-top: 12px;
+	}
+
+	@media (max-width: 850px) {
+		.visit-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.inquiry-layout {
+			grid-template-columns: 1fr;
+			gap: 24px;
+		}
+	}
+</style>
