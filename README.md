@@ -1,43 +1,66 @@
-# Astro Starter Kit: Minimal
+# Miagao & Southern Iloilo Heritage Guide
+
+A multi-page cultural heritage, local tourism, and festival guide to Miagao and Iloilo Province. Built with Astro, Tailwind CSS v4, and GSAP.
+
+## Requirements
+
+- Node.js 22.23.4 or newer
+- npm
+
+## Local development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The development server runs at `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run astro -- check` | Run Astro CLI checks |
+
+## Site routes
+
+- `/` — destination overview and featured highlights
+- `/landmarks` — heritage sites and natural attractions
+- `/festivals` — annual festivals, cultural events, and visitor etiquette
+- `/visit` — getting there, seasonal advice, municipal tourism desk hours, and an inquiry form
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  components/   Reusable header, footer, cards, sections, and form
+  data/         Typed landmark and festival content
+  layouts/      Shared document layout and theme behavior
+  pages/        The four public routes
+  scripts/      GSAP animation initialization
+  styles/       Tailwind import and design tokens
+public/
+  images/       Locally served photography
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Design and motion
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Tailwind CSS v4 is integrated through `@tailwindcss/vite`. Design tokens live in `src/styles/global.css`. The theme toggle follows the visitor's system preference on first visit, then saves their choice in `localStorage`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+GSAP and ScrollTrigger provide the home intro, page-header reveals, scroll-triggered content reveals, and reading-progress bar. Animations are disabled when `prefers-reduced-motion: reduce` is active.
 
-## 🧞 Commands
+## Visitor form
 
-All commands are run from the root of the project, from a terminal:
+The visitor inquiry form is an accessible front-end layout only. It does not send or store submissions; connect a secure server endpoint before collecting real visitor information.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Deployment
 
-## 👀 Want to learn more?
+The project builds as a static Astro site. To deploy with Vercel, import the repository and use the standard Astro build settings:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Check route behavior and image loading in the deployed preview before promoting a production deployment.
