@@ -27,9 +27,9 @@ export const landmarks: Landmark[] = [
 		title: "Iloilo Coastal Landscapes",
 		location: "Iloilo Province, Philippines",
 		description:
-			"Explore white-sand shores, island scenery, fishing communities, and coastal ecosystems throughout the province.",
-		image: "/images/coastal-home.jpg",
-		imageAlt: "Aerial view of a white sandbar and turquoise water in Iloilo",
+			"A quiet stretch of shore with shaded seating and clear coastal water, showcasing Iloilo's seaside landscapes.",
+		image: "/images/iloilo-coastal-beach.png",
+		imageAlt: "Sandy Iloilo shoreline with shaded seating beside clear water",
 	},
 	{
 		title: "Garin Farm",
