@@ -1,0 +1,81 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	date?: string;
+	location?: string;
+	image?: string;
+}
+
+const {
+	title,
+	description,
+	date,
+	location,
+	image,
+} = Astro.props as Props;
+---
+
+<article class="festival-card reveal">
+	{image && <img src={image} alt="" loading="lazy" />}
+	<div class="festival-card__content">
+		<div class="festival-card__meta">
+			{date && <time>{date}</time>}
+			{location && <span>{location}</span>}
+		</div>
+		<h3>{title}</h3>
+		<p>{description}</p>
+	</div>
+</article>
+
+<style>
+	.festival-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		border-radius: 20px;
+		background: #242832;
+		color: #fff;
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.festival-card__content {
+		padding: 24px;
+	}
+
+	.festival-card__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 14px;
+	}
+
+	time {
+		color: #c7cad2;
+		font-size: 12px;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.festival-card__meta span {
+		color: #c7cad2;
+		font-size: 12px;
+		font-weight: 700;
+	}
+
+	h3 {
+		margin: 8px 0 0;
+		font-size: 24px;
+	}
+
+	p {
+		margin: 12px 0 0;
+		color: #d4d6dc;
+		line-height: 1.55;
+	}
+</style>

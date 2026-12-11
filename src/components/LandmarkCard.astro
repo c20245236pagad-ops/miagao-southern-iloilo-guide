@@ -1,0 +1,162 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	imageAlt?: string;
+	href?: string;
+	location?: string;
+}
+
+const {
+	title,
+	description,
+	image,
+	imageAlt,
+	href,
+	location,
+} = Astro.props as Props;
+
+const locationUrl = location
+	? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`
+	: undefined;
+---
+
+<article class:list={["landmark-card", "reveal", { "landmark-card--linked": href }]}>
+	{image ? (
+		href ? (
+			<a class="landmark-card__image-link" href={href} aria-label={`View ${title}`}>
+				<img src={image} alt={imageAlt ?? title} loading="lazy" decoding="async" />
+			</a>
+		) : (
+			<img src={image} alt={imageAlt ?? title} loading="lazy" decoding="async" />
+		)
+	) : (
+		<div class="landmark-card__placeholder" aria-hidden="true"></div>
+	)}
+	<div class="landmark-card__content">
+		{location && (
+			<p class="landmark-card__location">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+					<circle cx="12" cy="10" r="2.5" />
+				</svg>
+				<a
+					href={locationUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`View ${location} on Google Maps (opens in a new tab)`}
+				>
+					{location}
+				</a>
+			</p>
+		)}
+		<h3>
+			{href ? <a class="landmark-card__title-link" href={href}>{title}</a> : title}
+		</h3>
+		<p>{description}</p>
+	</div>
+</article>
+
+<style>
+	.landmark-card {
+		display: block;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface);
+		color: inherit;
+		text-decoration: none;
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.landmark-card--linked:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 16px 40px rgba(27, 31, 43, 0.10);
+	}
+
+	.landmark-card__image-link {
+		display: block;
+	}
+
+	img,
+	.landmark-card__placeholder {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	img {
+		display: block;
+	}
+
+	.landmark-card__placeholder {
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent),
+			#dfe3e8;
+	}
+
+	.landmark-card__content {
+		padding: 20px;
+	}
+
+	.landmark-card__location {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0 0 8px;
+		color: var(--color-muted);
+		font-size: 12px;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.landmark-card__location svg {
+		width: 14px;
+		height: 14px;
+		flex: 0 0 auto;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.landmark-card__location a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.landmark-card__location a:hover,
+	.landmark-card__location a:focus-visible {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	h3 {
+		margin: 0;
+		color: var(--color-ink);
+		font-size: 22px;
+	}
+
+	.landmark-card__title-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.landmark-card__title-link:hover,
+	.landmark-card__title-link:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	p {
+		margin: 10px 0 0;
+		color: var(--color-text);
+		line-height: 1.55;
+	}
+</style>
