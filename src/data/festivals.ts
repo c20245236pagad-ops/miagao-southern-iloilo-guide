@@ -3,6 +3,8 @@ export interface Festival {
 	date: string;
 	location: string;
 	description: string;
+	image?: string;
+	imageAlt?: string;
 }
 
 export const festivals: Festival[] = [
@@ -12,6 +14,8 @@ export const festivals: Festival[] = [
 		location: "Miagao, Iloilo",
 		description:
 			"Miagao's annual celebration honors local history and community spirit through street dancing, music, and cultural performances.",
+		image: "/images/salakayan-festival.png",
+		imageAlt: "Salakayan Festival street dancers in colorful costumes",
 	},
 	{
 		title: "Dinagyang Festival",

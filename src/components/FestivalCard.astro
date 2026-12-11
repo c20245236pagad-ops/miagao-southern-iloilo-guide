@@ -5,6 +5,7 @@ interface Props {
 	date?: string;
 	location?: string;
 	image?: string;
+	imageAlt?: string;
 }
 
 const {
@@ -13,11 +14,12 @@ const {
 	date,
 	location,
 	image,
+	imageAlt,
 } = Astro.props as Props;
 ---
 
 <article class="festival-card reveal">
-	{image && <img src={image} alt="" loading="lazy" />}
+	{image && <img src={image} alt={imageAlt ?? ""} loading="lazy" decoding="async" />}
 	<div class="festival-card__content">
 		<div class="festival-card__meta">
 			{date && <time>{date}</time>}
