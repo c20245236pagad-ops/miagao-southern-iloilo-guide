@@ -5,6 +5,7 @@ interface Props {
 	description?: string;
 	eyebrow?: string;
 	tone?: "white" | "soft";
+	backgroundImage?: string;
 }
 
 const {
@@ -13,10 +14,15 @@ const {
 	description,
 	eyebrow,
 	tone = "white",
+	backgroundImage,
 } = Astro.props as Props;
 ---
 
-<section id={id} class:list={["section", `section--${tone}`]}>
+<section
+	id={id}
+	class:list={["section", `section--${tone}`, { "section--image": backgroundImage }]}
+	style={backgroundImage ? `--section-image: url("${backgroundImage}")` : undefined}
+>
 	<div class="section__inner">
 		{(eyebrow || title || description) && (
 			<header class="section__header reveal">
@@ -42,9 +48,33 @@ const {
 		background: var(--color-soft);
 	}
 
+	.section--image {
+		display: grid;
+		min-height: 320px;
+		align-items: center;
+		background-image:
+			linear-gradient(90deg, rgba(10, 17, 26, 0.78), rgba(10, 17, 26, 0.38)),
+			var(--section-image);
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+	}
+
 	.section__inner {
 		max-width: 1120px;
 		margin: 0 auto;
+	}
+
+	:global(.section--image .page-header__eyebrow) {
+		color: rgba(255, 255, 255, 0.82);
+	}
+
+	:global(.section--image .page-header h1) {
+		color: #fff;
+	}
+
+	:global(.section--image .page-header__description) {
+		color: rgba(255, 255, 255, 0.92);
 	}
 
 	.section__header {
